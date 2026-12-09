@@ -1,0 +1,5 @@
+/* Works inside inline text (vertical-align) and inside flex buttons (flex-shrink) */
+.icon {
+  display: inline-block; flex-shrink: 0; margin-right: 8px;
+  vertical-align: -0.2em;
+}

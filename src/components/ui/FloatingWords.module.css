@@ -1,0 +1,33 @@
+.layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.layer span {
+  position: absolute; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+  color: transparent;
+  animation: drift 14s ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+
+.hero { z-index: 1; }
+.hero span {
+  font-size: 2.2rem;
+  -webkit-text-stroke: 1px rgba(125, 211, 252, 0.28);
+  text-shadow: 0 0 30px rgba(139, 92, 246, 0.35);
+}
+
+.section { z-index: 0; }
+.section span {
+  font-size: 3rem;
+  -webkit-text-stroke: 1px rgba(139, 92, 246, 0.3);
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.55; }
+  50% { transform: translate(26px, -30px); opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .hero span { font-size: 1.3rem; }
+  .section span { font-size: 1.8rem; }
+}
+@media (max-width: 480px) {
+  .hero span, .section span { opacity: 0.6; }
+}

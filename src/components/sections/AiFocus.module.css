@@ -1,0 +1,89 @@
+/* Rounded panel inside the About section */
+.section {
+  position: relative; overflow: hidden;
+  max-width: 1200px; margin: 90px auto 0; padding: 70px 4%;
+  border-radius: 28px; border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 46px 46px,
+    #0a0e24;
+}
+.content { position: relative; z-index: 2; }
+
+.grid {
+  max-width: 1100px; margin: auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+}
+
+.card {
+  position: relative; padding: 30px 26px; border-radius: var(--radius);
+  background: rgba(21, 29, 59, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line); overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s, opacity 0.8s ease;
+}
+/* rotating gradient border on hover */
+.card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--ang, 0deg), transparent 0 70%, var(--cyan), var(--violet), var(--pink), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.4s; animation: rotateBorder 4s linear infinite;
+  pointer-events: none;
+}
+.card:hover { transform: translateY(-10px); box-shadow: 0 18px 40px rgba(139, 92, 246, 0.3); }
+.card:hover::before { opacity: 1; }
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes rotateBorder { to { --ang: 360deg; } }
+
+.icon {
+  width: 60px; height: 60px; border-radius: 16px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.25));
+  animation: floaty 4s ease-in-out infinite;
+}
+.card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.card p { color: #b9c3e3; font-size: 0.93rem; margin-bottom: 16px; }
+
+.pipeline {
+  max-width: 900px; margin: 56px auto 0;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+}
+.node {
+  padding: 12px 24px; border-radius: 40px; font-weight: 700;
+  background: var(--card); border: 1px solid var(--cyan); color: #fff;
+  animation: nodeLight 5s infinite;
+}
+.arrow { position: relative; width: 46px; height: 3px; background: rgba(255, 255, 255, 0.15); border-radius: 3px; overflow: hidden; }
+.arrow::after {
+  content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+  background: var(--grad); animation: flow 1.4s linear infinite;
+}
+
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes flow { to { left: 100%; } }
+@keyframes nodeLight {
+  0%, 18%, 100% { box-shadow: none; background: var(--card); }
+  6%, 12% { box-shadow: 0 0 24px rgba(139, 92, 246, 0.9); background: #2a2563; }
+}
+
+@media (max-width: 760px) {
+  .section { margin-top: 64px; padding: 52px 5%; border-radius: 22px; }
+  .arrow { width: 24px; }
+  .node { padding: 9px 16px; font-size: 0.9rem; }
+}
+@media (max-width: 640px) {
+  .section { margin-top: 48px; padding: 36px 12px; border-radius: 18px; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .card { padding: 18px 16px; }
+  .card:hover { transform: translateY(-4px); }
+  .icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 12px; font-size: 1.35rem; animation: none; }
+  .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+  .card p { font-size: 0.88rem; margin-bottom: 12px; }
+}
+@media (max-width: 480px) {
+  .pipeline { gap: 6px; margin-top: 40px; }
+  .arrow { width: 14px; }
+  .node { padding: 7px 12px; font-size: 0.82rem; }
+}

@@ -1,0 +1,3 @@
+.caret { color: var(--cyan); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+
+@keyframes blink { 50% { opacity: 0; } }

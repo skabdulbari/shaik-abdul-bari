@@ -1,0 +1,10 @@
+/* scroll-margin-top keeps the heading clear of the fixed navbar when a nav link jumps here */
+.section { position: relative; padding: 100px 8%; scroll-margin-top: var(--nav-height); }
+.alt { background: var(--bg-alt); }
+
+@media (max-width: 760px) {
+  .section { padding: 76px 6%; }
+}
+@media (max-width: 480px) {
+  .section { padding: 64px 16px; }
+}

@@ -1,0 +1,89 @@
+/* The global .reveal class would fade the whole list; here we animate each step instead. */
+.journey {
+  position: relative; max-width: 1100px; margin: auto; list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px;
+}
+.journey:global(.reveal) { opacity: 1; transform: none; }
+
+/* track line: grey base + gradient that grows when shown */
+.journey::before, .journey::after {
+  content: ''; position: absolute; top: 45px; left: 12.5%; height: 4px; border-radius: 4px;
+}
+.journey::before { right: 12.5%; background: rgba(255, 255, 255, 0.1); }
+.journey::after {
+  width: 0; background: var(--grad); box-shadow: 0 0 14px rgba(139, 92, 246, 0.7);
+  transition: width 2.6s ease 0.3s;
+}
+.journey:global(.show)::after { width: 75%; }
+
+.step {
+  position: relative; text-align: center; padding: 0 6px;
+  opacity: 0; transform: translateY(50px) scale(0.9);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  transition-delay: calc(var(--i) * 0.55s);
+}
+.journey:global(.show) .step { opacity: 1; transform: none; }
+
+.node {
+  position: relative; z-index: 2;
+  width: 94px; height: 94px; margin: 0 auto 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+  background: var(--card); border: 3px solid var(--cyan);
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5);
+  animation: pulse 2.4s infinite; animation-delay: calc(var(--i) * 0.4s);
+  transition: transform 0.3s;
+}
+.step:hover .node { transform: scale(1.12) rotate(-6deg); }
+.step:nth-child(2) .node { border-color: #60a5fa; }
+.step:nth-child(3) .node { border-color: var(--violet); }
+
+.next .node {
+  border: 3px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box;
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.55); animation: glow 2s ease-in-out infinite;
+}
+
+.step h3 { font-size: 1.25rem; line-height: 1.35; margin-bottom: 4px; }
+.tag {
+  display: inline-block; padding: 2px 14px; margin-bottom: 10px; border-radius: 30px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.14); color: var(--cyan);
+}
+.next .tag { background: var(--grad); color: #fff; }
+.text { color: var(--muted); font-size: 0.92rem; }
+
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+@keyframes glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+/* Tablet & phone: vertical timeline */
+@media (max-width: 900px) {
+  .journey { grid-template-columns: 1fr; gap: 34px; padding-left: 8px; }
+  .journey::before, .journey::after { top: 0; left: 53px; width: 4px; }
+  .journey::before { right: auto; bottom: 0; }
+  .journey::after { bottom: auto; height: 0; width: 4px; transition: height 2.6s ease 0.3s; }
+  .journey:global(.show)::after { width: 4px; height: 100%; }
+  .step {
+    display: grid; grid-template-columns: 94px 1fr; column-gap: 22px;
+    text-align: left; align-items: start;
+    transition-delay: calc(var(--i) * 0.3s);
+  }
+  .node { grid-row: 1 / span 3; margin: 0; }
+  .tag { justify-self: start; }
+}
+
+/* Phone: compact vertical timeline, label above the title */
+@media (max-width: 640px) {
+  .journey { padding-left: 0; gap: 22px; }
+  .journey::before, .journey::after { left: 20.5px; width: 3px; }
+  .journey:global(.show)::after { width: 3px; }
+  .step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 0; }
+  .node { grid-column: 1; width: 44px; height: 44px; font-size: 1.2rem; border-width: 2px; }
+  .next .node { border-width: 2px; box-shadow: 0 0 16px rgba(244, 114, 182, 0.5); }
+  .tag { grid-column: 2; grid-row: 1; margin-bottom: 4px; padding: 1px 10px; font-size: 0.7rem; }
+  .step h3 { grid-column: 2; grid-row: 2; font-size: 1.05rem; margin-bottom: 4px; }
+  .text { grid-column: 2; grid-row: 3; font-size: 0.88rem; line-height: 1.6; }
+  .step:hover .node { transform: none; }
+}

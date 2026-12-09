@@ -1,0 +1,15 @@
+.grid {
+  max-width: 1050px; margin: auto;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: center;
+}
+.text p { color: var(--body-text); margin-bottom: 16px; }
+.text b { color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.cards { display: grid; gap: 16px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 480px) {
+  .chips { gap: 8px; }
+}
