@@ -112,7 +112,7 @@ export default function PmProcess() {
 
   return (
     <Section id="pm-process">
-      <SectionTitle lead="How I Manage a Project," highlight="End to End" subtitle={pmProcessIntro} />
+      <SectionTitle lead="How I Handle," highlight="End to End Delivery" subtitle={pmProcessIntro} />
 
       <Reveal className={styles.wrap}>
         <div className={styles.timelineBox} style={progress}>

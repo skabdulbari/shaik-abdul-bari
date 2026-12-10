@@ -13,7 +13,7 @@ export const profile = {
   github: 'https://github.com/skabdulbari',
   resume: assetPath('/Shaik_Abdul_Bari_Resume.pdf'),
   heroSummary:
-    'Product-minded Engineer turned Project Manager with hands-on experience in requirement gathering, sprint delivery, UAT and stakeholder coordination across 5 concurrent client projects. Skilled at turning business needs into clear scope, user stories and delivery plans. Transitioning into Project / Product Management.',
+    'Product-minded Engineer turned Product Manager with hands-on experience in requirement gathering, sprint delivery, UAT and stakeholder coordination across 5 concurrent client projects. Skilled at turning business needs into clear scope, user stories and delivery plans. Transitioning into Product Management.',
 };
 
 /** Roles cycled by the typing effect in the hero. */
@@ -52,7 +52,7 @@ export const stats: Stat[] = [
 ];
 
 export const aboutParagraphs: string[] = [
-  '**Product-minded Engineer turned Project Manager** with hands-on experience in requirement gathering, sprint delivery, UAT and stakeholder coordination across **5 concurrent client projects**. Skilled at turning business needs into clear scope, user stories and delivery plans. Transitioning into **Project / Product Management**.',
+  '**Product-minded Engineer turned Product Manager** with hands-on experience in requirement gathering, sprint delivery, UAT and stakeholder coordination across **5 concurrent client projects**. Skilled at turning business needs into clear scope, user stories and delivery plans. Transitioning into **Product Management**.',
   'I turn business needs into scoped deliverables, user stories and testable requirements, backed by hands-on knowledge of REST/GraphQL APIs, SQL and React. I work in Agile/Scrum with engineering, QA and design teams, and have scoped Generative AI features aligned to business goals.',
 ];
 

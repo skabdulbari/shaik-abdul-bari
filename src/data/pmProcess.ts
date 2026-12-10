@@ -31,7 +31,7 @@ export const pmPhases: PmPhase[] = [
     tag: 'learned',
     whatIDo:
       'Break work into tasks, estimate, set milestones, map dependencies, build the risk register, agree the plan.',
-    documents: ['WBS', 'Timeline', 'Risk register', 'RACI', 'Communication plan'],
+    documents: ['WBS', 'Timeline', 'Risk register', 'RACI', 'Cadence'],
     workWith: 'Tech lead, QA lead, Product',
   },
   {
