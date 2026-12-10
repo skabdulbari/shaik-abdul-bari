@@ -38,7 +38,9 @@ export default function PmDocuments() {
       <SectionTitle
         lead="PM"
         highlight="Documents"
-        subtitle="Sample artefacts showing how I document requirements, scope and risk."
+        // subtitle="Sample artefacts showing how I document requirements, scope and risk."
+        subtitle="Loading..."
+
       />
       <div className={styles.grid}>
         {pmDocuments.map((doc) => (
